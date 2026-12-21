@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODCAST — Prediksi Harga Pangan Indonesia</title>
+<meta name="description" content="Eksplorasi data dan prediksi harga pangan Indonesia dengan Random Forest. Nesa Pasaribu, 2402050057.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">FOOD<span>CAST.</span></a>
+    <div class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#data">Dataset</a>
+      <a href="#metode">Metodologi</a>
+      <a href="#hasil">Evaluasi</a>
+      <a href="#dokumentasi">Dokumentasi</a>
+      <a href="#demo">Demo</a>
+    </div>
+    <a class="nav-button" href="#demo">Coba Demo ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="eyebrow">Machine Learning Research · Indonesia</div>
+    <div class="hero-grid">
+      <div class="reveal">
+        <h1>Memahami<br>Harga <span>Pangan.</span></h1>
+        <p class="hero-desc">
+          Prediksi pergerakan harga sembako di 38 provinsi menggunakan
+          Random Forest, dari data Kaggle 10.000 baris hingga demo yang
+          bisa langsung dicoba di browser.
+        </p>
+        <div class="hero-meta">
+          <a href="#demo" class="primary-btn">Coba Demonstrasi ↗</a>
+          <a href="#metode" class="text-link">Pelajari Metode</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img class="hero-photo" src="assets/img/hero-sawah.jpg" alt="Petani memanen padi di sawah dengan latar pegunungan">
+        <div class="visual-center">RF</div>
+        <div class="visual-label">RANDOM FOREST REGRESSION · 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="intro-strip">
+  <div class="container strip-inner">
+    <div class="strip-item"><strong>12</strong>Komoditas sembako</div>
+    <div class="strip-item"><strong>38</strong>Provinsi</div>
+    <div class="strip-item"><strong>10.000</strong>Baris data 2026</div>
+    <div class="strip-item"><strong>2,42%</strong>MAPE model</div>
+  </div>
+</div>
+
+<section class="content-section" id="tentang">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">01 — OVERVIEW</div>
+        <h2>Tentang<br>Penelitian.</h2>
+      </div>
+      <p class="section-description">
+        Memahami pola harga pangan dan membangun model prediksi
+        satu bulan ke depan berbasis data.
+      </p>
+    </div>
+    <div class="about-grid reveal">
+      <p class="about-text">
+        Harga sembako bergerak karena pasokan, biaya angkut, cuaca,
+        dan permintaan. Penelitian ini memakai <strong>Random Forest Regression</strong>
+        untuk mempelajari pola perubahan harga dari data historis
+        dan memperkirakan harga bulan berikutnya.
+        <br><br>
+        <strong>Nesa Pasaribu</strong> · NPM 2402050057 · Tugas Besar Artificial Intelligence.
+      </p>
+      <div class="about-side">
+        <div class="about-facts">
+          <div class="fact"><strong>10.000</strong><span>Baris data</span></div>
+          <div class="fact"><strong>16</strong><span>Fitur model</span></div>
+          <div class="fact"><strong>3</strong><span>Algoritma diuji</span></div>
+          <div class="fact"><strong>0,994</strong><span>R² data uji</span></div>
+        </div>
+        <img class="about-illu" src="assets/img/petani-tanam.jpg" alt="Ilustrasi petani menanam padi di sawah">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="data">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">02 — DATA EXPLORATION</div>
+        <h2>Membaca pola<br>di balik data.</h2>
+      </div>
+      <p class="section-description">
+        Eksplorasi awal memastikan data layak dipakai dan bebas
+        dari kebocoran informasi.
+      </p>
+    </div>
+    <div class="data-grid reveal">
+      <article class="data-card">
+        <span class="data-tag">Dataset</span>
+        <strong>2 Jan – 19 Okt 2026</strong>
+        <p>291 tanggal pengamatan, 12 komoditas, 38 provinsi, 4 tipe pasar.</p>
+      </article>
+      <article class="data-card">
+        <span class="data-tag">Kebersihan</span>
+        <strong>10 kolom dibuang</strong>
+        <p>Kolom yang dihitung dari harga atau ditulis setelah kejadian dicegah agar tidak bocor.</p>
+      </article>
+      <article class="data-card">
+        <span class="data-tag">Validasi</span>
+        <strong>Split waktu 80:20</strong>
+        <p>8.008 baris latih dan 1.992 baris uji; data masa depan tidak ikut dilatih.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section field-section">
+  <div class="container field-grid reveal">
+    <div class="field-photo">
+      <img src="assets/img/petani-senja.jpg" alt="Petani membajak sawah saat matahari terbit">
+    </div>
+    <div class="field-copy">
+      <div class="section-number">FROM THE FIELD</div>
+      <h2>Dari sawah,<br>ke meja makan.</h2>
+      <p>Harga pangan berawal dari panen, pasokan, dan perjalanan ke pasar. Data membantu kita membaca polanya.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="metode">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">03 — METHODOLOGY</div>
+        <h2>Bagaimana model<br>dibangun.</h2>
+      </div>
+      <p class="section-description">
+        Alur penelitian dari data mentah hingga model siap dipakai.
+      </p>
+    </div>
+    <div class="method-list reveal">
+      <div class="method">
+        <div class="method-no">01</div>
+        <h3>Pengumpulan Data</h3>
+        <p>Dataset Kaggle harga sembako Indonesia 2026 sebanyak 10.000 baris.</p>
+      </div>
+      <div class="method">
+        <div class="method-no">02</div>
+        <h3>Pembersihan Data</h3>
+        <p>Buang baris kosong, harga tidak valid, dan duplikat; lonjakan ekstrem dicatat.</p>
+      </div>
+      <div class="method">
+        <div class="method-no">03</div>
+        <h3>Fitur &amp; Target</h3>
+        <p>Target berupa persentase perubahan harga; 16 fitur lolos tanpa kebocoran.</p>
+      </div>
+      <div class="method">
+        <div class="method-no">04</div>
+        <h3>Random Forest</h3>
+        <p>Random Forest teroptimasi dengan GridSearchCV dan TimeSeriesSplit.</p>
+      </div>
+      <div class="method">
+        <div class="method-no">05</div>
+        <h3>Evaluasi Model</h3>
+        <p>Diukur dengan MAE, RMSE, MAPE, dan R² lalu dibandingkan baseline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="hasil">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">04 — MODEL EVALUATION</div>
+        <h2>Mengukur kualitas<br>prediksi.</h2>
+      </div>
+      <p class="section-description">
+        Model final dibandingkan baseline harga bulan lalu pada data uji.
+      </p>
+    </div>
+    <div class="results reveal">
+      <div class="result">
+        <strong>2,416%</strong>
+        <span>MAPE model</span>
+        <p>Baseline 9,608% · turun 7,19 poin, unggul di semua komoditas.</p>
+      </div>
+      <div class="result">
+        <strong>Rp 1.105</strong>
+        <span>MAE model</span>
+        <p>Baseline Rp 4.698 · error rata-rata turun 76,5%.</p>
+      </div>
+      <div class="result">
+        <strong>Rp 2.521</strong>
+        <span>RMSE model</span>
+        <p>Baseline Rp 8.719 · lebih baik 71,1%.</p>
+      </div>
+      <div class="result">
+        <strong>0,994</strong>
+        <span>R² model</span>
+        <p>Baseline 0,924 · model menjelaskan hampir seluruh variasi harga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="dokumentasi">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">05 — DOCUMENTATION</div>
+        <h2>Catatan<br>perjalanan riset.</h2>
+      </div>
+      <p class="section-description">
+        Cuplikan hasil notebook. Klik gambar untuk memperbesar.
+      </p>
+    </div>
+    <div class="docs-grid reveal">
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-b4-temuan.jpg" alt="Sel B4: kepadatan baris data per tanggal dan per komoditas-provinsi"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel B4 · Eksplorasi Data</span>
+          <h3>Data terlalu pendek untuk deret waktu</h3>
+          <p>Median hanya 10 baris per kombinasi komoditas–provinsi. Karena itu dipilih regresi tabular dengan pemisahan waktu, bukan peramalan deret waktu per wilayah.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-d2-korelasi.jpg" alt="Sel D2: korelasi Spearman fitur numerik terhadap target"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel D2 · Pemeriksaan Kebocoran</span>
+          <h3>Korelasi fitur terhadap target</h3>
+          <p>Korelasi Spearman tertinggi 0,409 pada indeks tekanan pasokan, jauh di bawah 0,9. Tidak ada fitur yang membocorkan harga.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-e1-split.jpg" alt="Sel E1: pembagian data latih dan data uji berdasarkan tanggal"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel E1 · Split Waktu</span>
+          <h3>80:20 tanpa diacak</h3>
+          <p>8.008 baris lama dipakai untuk latih dan 1.992 baris terbaru untuk uji, sehingga model diuji pada data masa depan yang belum pernah dilihat.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-e3-perbandingan.jpg" alt="Sel E3: tabel perbandingan Ridge, Random Forest, dan Gradient Boosting"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel E3 · Perbandingan Model</span>
+          <h3>Tiga algoritma vs baseline</h3>
+          <p>Random Forest dan Gradient Boosting jauh mengalahkan Ridge Regression. Random Forest awal mencatat MAPE 2,459% dibanding baseline 9,608%.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-e4-optimasi.jpg" alt="Sel E4: hasil GridSearchCV dan metrik setelah optimasi"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel E4 · Optimasi</span>
+          <h3>GridSearchCV + TimeSeriesSplit</h3>
+          <p>Parameter terbaik: 400 pohon, <code>min_samples_leaf</code> 3, <code>max_depth</code> None. MAPE turun ke 2,416% dengan R² 0,994.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-e5-scatter.jpg" alt="Sel E5: diagram pencar prediksi vs harga asli"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel E5 · Prediksi vs Asli</span>
+          <h3>Titik mengikuti garis diagonal</h3>
+          <p>Prediksi dekat dengan harga asli pada rentang Rp 15.000–175.000, tanda model menangkap pola harga dengan baik.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-f1-importance.jpg" alt="Sel F1: grafik permutation importance fitur"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel F1 · Feature Importance</span>
+          <h3>Fitur paling berpengaruh</h3>
+          <p>Intensitas belanja konsumen dan guncangan cuaca mendominasi, diikuti kategori komoditas, intervensi pasar, dan volume pasokan harian.</p>
+        </div>
+      </article>
+      <article class="doc-card">
+        <div class="doc-frame"><img class="fig-img" src="assets/img/doc-f2-komoditas.jpg" alt="Sel F2: tabel MAPE model dan baseline per komoditas"></div>
+        <div class="doc-body">
+          <span class="doc-tag">Sel F2 · Error per Komoditas</span>
+          <h3>Bawang dan cabai paling bergejolak</h3>
+          <p>Error model tertinggi 3,44% (Bawang Merah) dan terendah 1,76% (Telur Ayam Ras). Semua komoditas tetap di bawah baseline.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="demo">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">06 — DEMONSTRATION</div>
+        <h2>Coba model<br>secara langsung.</h2>
+      </div>
+      <p class="section-description">
+        Berjalan langsung di browser. Tanpa server, API, token, atau koneksi tambahan.
+      </p>
+    </div>
+
+    <div class="demo-banner reveal">
+      <i></i>
+      <div>
+        <b>Model siap dipakai</b>
+        <span>12 komoditas · 38 provinsi · 4 tipe pasar sudah termuat dan dihitung langsung di browser.</span>
+      </div>
+    </div>
+
+    <div class="demo-grid reveal">
+      <form class="demo-card" id="demoForm" novalidate>
+        <div class="demo-card-head">
+          <h3>Prediksi harga bulan ini</h3>
+          <span class="tag-pill">Lokal</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fKomoditas">Komoditas</label>
+            <select id="fKomoditas" name="commodity_name" required></select>
+          </div>
+          <div class="field">
+            <label for="fProvinsi">Provinsi</label>
+            <select id="fProvinsi" name="province" required></select>
+          </div>
+          <div class="field">
+            <label for="fPasar">Tipe pasar</label>
+            <select id="fPasar" name="market_type" required></select>
+          </div>
+          <div class="field">
+            <label for="fTanggal">Tanggal prediksi</label>
+            <input type="date" id="fTanggal" name="tanggal" required>
+          </div>
+          <div class="field field-wide">
+            <label for="fAcuan">Harga bulan lalu (Rp)</label>
+            <input type="text" id="fAcuan" name="acuan" inputmode="numeric" placeholder="Terisi otomatis sesuai komoditas" required>
+            <span class="hint">Terisi otomatis; boleh diubah sesuai harga pasar.</span>
+          </div>
+        </div>
+        <details class="adv">
+          <summary>Pengaturan lanjutan (opsional)</summary>
+          <div class="form-grid">
+            <div class="field"><label for="advInflow">Volume pasokan harian (ton)</label><input type="text" id="advInflow" inputmode="decimal" placeholder="nilai tipikal"></div>
+            <div class="field"><label for="advFreight">Biaya angkut per kg (Rp)</label><input type="text" id="advFreight" inputmode="decimal" placeholder="nilai tipikal"></div>
+            <div class="field"><label for="advHolding">Stok pedagang (hari)</label><input type="text" id="advHolding" inputmode="decimal" placeholder="nilai tipikal"></div>
+            <div class="field"><label for="advDistance">Jarak ke pusat produksi (km)</label><input type="text" id="advDistance" inputmode="decimal" placeholder="nilai tipikal"></div>
+            <div class="field"><label for="advPressure">Indeks tekanan pasokan</label><input type="text" id="advPressure" inputmode="decimal" placeholder="nilai tipikal"></div>
+          </div>
+        </details>
+        <button class="primary-btn block-btn" type="submit" id="btnPredict" disabled>Prediksi harga →</button>
+        <div class="form-error" id="demoError" role="alert" hidden></div>
+      </form>
+
+      <article class="demo-card result-card" id="resultCard" hidden>
+        <div class="demo-card-head">
+          <div>
+            <h3 id="resultTitle">Hasil prediksi</h3>
+            <p class="result-sub" id="resultSub">–</p>
+          </div>
+          <span class="tag-pill" id="resultPill">–</span>
+        </div>
+        <div class="result-price" id="resultPrice">–</div>
+        <div class="result-chips">
+          <span class="mini-pill" id="resultChange">–</span>
+          <span class="mini-pill" id="resultRange">–</span>
+        </div>
+        <div class="bar-row"><span>Bulan lalu</span><b id="barAcuanLabel">–</b></div>
+        <div class="track"><div id="barAcuan"></div></div>
+        <div class="bar-row"><span>Prediksi</span><b id="barPrediksiLabel">–</b></div>
+        <div class="track track-green"><div id="barPrediksi"></div></div>
+        <p class="hint" id="resultNote"></p>
+      </article>
+    </div>
+
+    <article class="demo-card history-card reveal" id="historyCard">
+      <div class="demo-card-head">
+        <div>
+          <h3>Riwayat prediksi</h3>
+          <p class="result-sub">Tersimpan di browser ini saja.</p>
+        </div>
+        <button class="text-btn" type="button" id="btnClearHistory">Hapus</button>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="historyTable">
+          <thead><tr><th>Komoditas</th><th>Wilayah</th><th>Tanggal</th><th>Prediksi</th><th>Perubahan</th><th>Status</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="historyEmpty">Belum ada prediksi. Hasil yang berhasil akan muncul di sini.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content-section chart-section" id="grafik">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div>
+        <div class="section-number">07 — VISUALISASI</div>
+        <h2>Grafik MAPE<br>per komoditas.</h2>
+      </div>
+      <p class="section-description">
+        Random Forest dibanding baseline harga bulan lalu pada 12 komoditas.
+      </p>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-card-head">
+        <div>
+          <div class="chart-title">MAPE baseline vs model</div>
+          <div class="chart-subtitle">Semakin rendah semakin baik · data uji 22 Agu – 19 Okt 2026</div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw sw-base"></i>Baseline</span>
+          <span><i class="sw sw-model"></i>Model</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="mainChartWrap">
+        <div id="mainChart" class="chart" role="img" aria-label="Grafik garis MAPE baseline dan model untuk 12 komoditas. Baseline antara 3,19 sampai 15,62 persen, model antara 1,76 sampai 3,44 persen."></div>
+        <div class="chart-tip" id="chartTip" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="eyebrow footer-eyebrow">FINAL THOUGHT</div>
+      <h2>Data yang baik membantu keputusan yang lebih baik.</h2>
+      <p>FOODCAST. · Nesa Pasaribu · NPM 2402050057 · Machine Learning Research Portfolio</p>
+    </div>
+    <a href="#top" class="footer-link">Kembali ke atas ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Tutup pratinjau">×</button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
